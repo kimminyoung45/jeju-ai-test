@@ -1,0 +1,4 @@
+﻿queue/*.req.json
+queue/*.res.json
+queue/agent.alive
+*.tmp

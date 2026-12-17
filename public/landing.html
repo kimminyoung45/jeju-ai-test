@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>제주결 · 제주의 결을 집으로</title>
+<style>
+:root{--basalt:#23272A;--moss:#3E5C46;--sea:#6C8794;--carrot:#C65A1C;--carrot2:#E8782F;--bg:#F4F6F3;--line:#DCE2DD;--mute:#5E6A63}
+*{box-sizing:border-box}body{word-break:keep-all;margin:0;font-family:"Malgun Gothic","Noto Sans KR",system-ui,sans-serif;background:var(--bg);color:var(--basalt);line-height:1.6}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+.hero{background:var(--basalt);color:#fff;padding:56px 0 52px}
+.hero small{color:#B5C2B8;font-weight:700;letter-spacing:.04em}
+.hero h1{font-size:clamp(30px,6vw,48px);line-height:1.25;margin:10px 0 14px}.hero h1 em{font-style:normal;color:var(--carrot2)}
+.hero p{max-width:560px;color:#D5DDD7;margin:0 0 26px;font-size:17px}
+.btn{display:inline-block;padding:14px 26px;border-radius:14px;background:var(--carrot);color:#fff;font-weight:800;text-decoration:none;font-size:17px}
+.btn:focus-visible{outline:3px solid var(--carrot2);outline-offset:3px}
+section{padding:48px 0}
+h2{font-size:26px;margin:0 0 6px}.lead{color:var(--mute);margin:0 0 28px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;align-items:start}
+.card{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:18px}
+.card h3{margin:0 0 4px;font-size:18px}.card p{margin:0 0 14px;color:var(--mute);font-size:15px}
+.card .no{display:inline-block;width:26px;height:26px;border-radius:50%;background:var(--moss);color:#fff;text-align:center;font-weight:800;font-size:14px;line-height:26px;margin-right:6px}
+.shot{border-radius:12px;border:1px solid var(--line);overflow:hidden;background:#F4F6F3}
+.shot img{display:block;width:100%;height:auto}
+.shot.crop{position:relative;max-height:480px}.shot.crop::after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(rgba(244,246,243,0),#F4F6F3)}
+.more{margin:14px 0 0;text-align:center;font-size:13.5px;color:var(--mute)}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:26px}
+.feat div{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;font-size:15px}.feat b{display:block;margin-bottom:2px}
+.cta{text-align:center;background:#fff;border-top:1.5px solid var(--line)}
+footer{padding:20px 0 36px;color:var(--mute);font-size:13px;text-align:center}
+</style></head><body>
+<div class="hero"><div class="wrap">
+<small>제주결 · 제주의 결을 집으로</small>
+<h1>다음 제주, <em>어디</em>로 갈까요?</h1>
+<p>달과 끌리는 감각만 고르면, AI가 제주 각 권역의 농가·공방·카페 가운데 지금 어울리는 곳을 골라 이유와 함께 알려 드려요.</p>
+<a class="btn" href="/recommend">AI 추천 받아 보기</a>
+</div></div>
+
+<section><div class="wrap">
+<h2>새 기능 · AI 추천</h2>
+<p class="lead">세 단계면 끝나요. 아래는 실제로 실행한 화면입니다.</p>
+<div class="steps">
+<div class="card"><h3><span class="no">1</span>고르기</h3><p>언제 가는지, 어느 권역이 끌리는지, 향·맛·소리·색 가운데 마음 가는 감각을 골라요.</p>
+<div class="shot"><img src="/images/shot-input.png" alt="추천 입력 화면: 12월, 향과 맛 선택, 하고 싶은 말 입력" loading="lazy"></div></div>
+<div class="card"><h3><span class="no">2</span>추천 받기</h3><p>제주결 데이터 안에서만 골라, 이유를 제주 말씨로 써 드려요. 마음에 안 들면 다시 받을 수 있어요.</p>
+<div class="shot crop"><img src="/images/shot-result.png" alt="추천 결과 화면: 당근밭 농가, 양배추밭 농가, 당근 카페 세 곳" loading="lazy"></div>
+<p class="more">결과 전체는 직접 해 보면 볼 수 있어요.</p></div>
+<div class="card"><h3><span class="no">3</span>친구에게 보내기</h3><p>'결과 복사하기'를 누르면 친구에게 바로 보낼 수 있는 글로 복사돼요. 조건에 맞는 곳이 없으면 조건을 풀어 다시 찾아 줘요.</p>
+<div class="feat" style="grid-template-columns:1fr;margin-top:0"><div><b>다시 받기</b>같은 조건으로 새 추천</div><div><b>입력 바꾸기</b>조건을 고치러 돌아가기</div><div><b>결과 복사하기</b>친구에게 보낼 글로 복사</div></div></div>
+</div></div></section>
+
+<section class="cta"><div class="wrap"><h2>지금 해 보세요</h2><p class="lead">내 컴퓨터의 테스트 서버에서 바로 실행돼요.</p><a class="btn" href="/recommend">AI 추천 받아 보기</a></div></section>
+<footer><div class="wrap">테스트용 가상 데이터입니다. 실제 업체와 시기는 서비스 전에 확인이 필요합니다.</div></footer>
+</body></html>
