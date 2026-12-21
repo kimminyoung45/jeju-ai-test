@@ -1,0 +1,1 @@
+{"rewrites":[{"source":"/","destination":"/public/landing.html"},{"source":"/recommend","destination":"/public/index.html"}]}
