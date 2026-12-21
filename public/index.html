@@ -1,255 +1,51 @@
 <!DOCTYPE html>
-<html lang="ko">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>제주결 AI 추천 테스트</title>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>제주결 · 제주의 결을 집으로</title>
 <style>
-:root{--basalt:#23272A;--moss:#3E5C46;--moss2:#4F6F4D;--mist:#F3F6F3;--carrot:#C4571A;--carrot2:#E8782F;--sea:#6C8794;--line:#D9E1DA;--mute:#5B6368}
-*{box-sizing:border-box}
-body{margin:0;font-family:"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;color:var(--basalt);background:var(--mist);line-height:1.55;word-break:keep-all}
-header{background:var(--basalt);color:#fff;padding:22px 20px 26px}
-header .in,main{max-width:760px;margin:0 auto}
-header small{color:#B5C2B8;font-weight:700;letter-spacing:.04em}
-header h1{margin:6px 0 4px;font-size:26px;letter-spacing:-.02em}
-header h1 em{font-style:normal;color:var(--carrot2)}
-header p{margin:0;color:#D5DDD7;font-size:15px}
-main{padding:20px 16px 60px;display:grid;gap:18px}
+:root{--basalt:#23272A;--moss:#3E5C46;--sea:#6C8794;--carrot:#C65A1C;--carrot2:#E8782F;--bg:#F4F6F3;--line:#DCE2DD;--mute:#5E6A63}
+*{box-sizing:border-box}body{word-break:keep-all;margin:0;font-family:"Malgun Gothic","Noto Sans KR",system-ui,sans-serif;background:var(--bg);color:var(--basalt);line-height:1.6}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+.hero{background:var(--basalt);color:#fff;padding:56px 0 52px}
+.hero small{color:#B5C2B8;font-weight:700;letter-spacing:.04em}
+.hero h1{font-size:clamp(30px,6vw,48px);line-height:1.25;margin:10px 0 14px}.hero h1 em{font-style:normal;color:var(--carrot2)}
+.hero p{max-width:560px;color:#D5DDD7;margin:0 0 26px;font-size:17px}
+.btn{display:inline-block;padding:14px 26px;border-radius:14px;background:var(--carrot);color:#fff;font-weight:800;text-decoration:none;font-size:17px}
+.btn:focus-visible{outline:3px solid var(--carrot2);outline-offset:3px}
+section{padding:48px 0}
+h2{font-size:26px;margin:0 0 6px}.lead{color:var(--mute);margin:0 0 28px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;align-items:start}
 .card{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:18px}
-label.t{display:block;font-weight:800;margin:0 0 8px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips input{position:absolute;opacity:0}
-.chips span{display:inline-block;padding:9px 15px;border-radius:99px;border:1.5px solid var(--line);background:#fff;font-weight:700;cursor:pointer;user-select:none}
-.chips input:checked+span{background:var(--moss);border-color:var(--moss);color:#fff}
-.chips input:focus-visible+span{outline:3px solid var(--carrot2);outline-offset:2px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:520px){.row{grid-template-columns:1fr}}
-select,textarea{width:100%;font:inherit;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:inherit}
-textarea{resize:vertical;min-height:76px}
-.go{width:100%;min-height:54px;border:0;border-radius:14px;background:var(--carrot);color:#fff;font:inherit;font-weight:800;font-size:17px;cursor:pointer;box-shadow:0 8px 18px rgba(196,87,26,.25)}
-.go[disabled]{background:#C9D0CA;box-shadow:none;cursor:wait}
-/* AI 추천 자리 */
-#slot{border-color:var(--moss2);min-height:150px}
-#slot h2{margin:0 0 10px;font-size:17px;color:var(--moss);display:flex;align-items:center;gap:8px}
-#slot h2::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--carrot2)}
-.hint{color:var(--mute);margin:0}
-.loading{display:flex;align-items:center;gap:14px;padding:6px 0}
-.spin{flex:none;width:34px;height:34px;border-radius:50%;border:4px solid #DDE7DE;border-top-color:var(--carrot2);animation:r .9s linear infinite}
-@keyframes r{to{transform:rotate(360deg)}}
-.loading b{display:block}.loading span{color:var(--mute);font-size:14px}
-.msg{margin:0 0 14px;font-size:16.5px}
-.pick{border:1.5px solid var(--line);border-radius:14px;padding:14px;margin-top:10px;background:#FBFCFB;animation:up .35s ease}
-@keyframes up{from{opacity:0;transform:translateY(8px)}}
-.pick .tag{display:inline-block;padding:2px 10px;border-radius:99px;background:#E4EDE5;color:var(--moss);font-size:13px;font-weight:800;margin-right:6px}
-.pick h3{margin:6px 0 4px;font-size:17px}
-.pick p{margin:0}
-.meta{color:var(--mute);font-size:13.5px;margin-top:6px!important}
-.warn{color:var(--carrot);font-size:13.5px;margin-top:4px!important}
-.err{color:#B3261E;margin:0}
-.foot{color:var(--mute);font-size:13px;text-align:center}
-.pick{display:flex;gap:14px;align-items:stretch}
-.pick .ph{position:relative;flex:none;width:132px;min-height:132px;border-radius:12px;overflow:hidden;background:#DDE7DE}
-.pick .ph img,.pick .ph svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.pick .ai{position:absolute;left:6px;bottom:6px;padding:1px 7px;border-radius:99px;background:rgba(35,39,42,.72);color:#fff;font-size:10.5px;line-height:1.5}
-.pick .pb{flex:1;min-width:0}
-.pick h3{margin-top:4px}
-@media(max-width:520px){.pick{flex-direction:column}.pick .ph{width:100%;height:170px;min-height:0}}
-/* 로딩 연출 */
-.ld{display:flex;flex-direction:column;align-items:center;gap:14px;padding:6px 0 4px;text-align:center}
-.ld .scene{width:100%;max-width:420px;border-radius:16px;overflow:hidden;background:linear-gradient(160deg,#3A3F42,#23272A)}
-.ld svg{display:block;width:100%;height:auto}
-.ld .w{fill:none;stroke:#B5C2B8;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:46 26;animation:flow 3.2s linear infinite}
-.ld .w2{stroke:#6C8794;animation-duration:4.4s;animation-direction:reverse}
-.ld .w3{stroke:#4F6F4D;animation-duration:5.6s}
-@keyframes flow{to{stroke-dashoffset:-144}}
-.ld .sun{animation:rise 4s ease-in-out infinite alternate}
-@keyframes rise{from{transform:translateY(8px)}to{transform:translateY(-4px)}}
-.ld b{font-size:16.5px}
-.ld .sub{color:var(--mute);font-size:13.5px;font-variant-numeric:tabular-nums}
-.sx{display:flex;gap:8px;justify-content:center}
-.sx i{font-style:normal;padding:4px 14px;border-radius:99px;border:1.5px solid var(--line);color:var(--mute);font-weight:800;font-size:14px;transition:.3s}
-.sx i.on{background:var(--moss);border-color:var(--moss);color:#fff;transform:translateY(-2px)}
-/* 결과 버튼 */
-.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.acts button{flex:1 1 auto;min-height:46px;padding:0 14px;border-radius:12px;font:inherit;font-weight:800;cursor:pointer;border:1.5px solid var(--line);background:#fff;color:var(--basalt)}
-.acts button.pri{background:var(--carrot);border-color:var(--carrot);color:#fff}
-.acts button:focus-visible{outline:3px solid var(--carrot2);outline-offset:2px}
-.cpmsg{min-height:20px;margin:8px 2px 0;font-size:13.5px;color:var(--moss);font-weight:700}
-.cpbox{width:100%;min-height:150px;margin-top:8px;font-size:14px}
-/* 결과 없음 */
-.empty{text-align:center;padding:4px 0}
-.empty .art{width:150px;height:150px;margin:0 auto 12px;border-radius:50%;overflow:hidden;position:relative}
-.empty .art svg{position:absolute;inset:0;width:100%;height:100%}
-.empty h3{margin:0 0 6px;font-size:18px}
-.empty p{margin:0 0 6px;color:var(--mute)}
-.empty ul{list-style:none;margin:10px auto 0;padding:0;max-width:340px;text-align:left;color:var(--basalt);font-size:14.5px}
-.empty li{padding:3px 0 3px 18px;position:relative}
-.empty li::before{content:"";position:absolute;left:3px;top:.8em;width:7px;height:7px;border-radius:50%;background:var(--carrot2)}
-/* 화면 캡처용 보기 (#shot-input, #shot-result) */
-body.shot-result header,body.shot-result form,body.shot-result .foot,body.shot-input #slot,body.shot-input .foot{display:none}
-body.shot-result main,body.shot-input main{padding-top:16px}@media (prefers-reduced-motion:reduce){.ld .w,.ld .sun{animation:none}}@media (prefers-reduced-motion:reduce){.spin{animation-duration:3s}.pick{animation:none}}
-</style>
-</head>
-<body>
-<header><div class="in"><small><a href="/" style="color:#B5C2B8;text-decoration:none">← 제주결 소개</a> · AI 추천 테스트</small><h1>다음 제주, <em>어디</em>로 갈까요?</h1><p>내 컴퓨터의 테스트 서버가 하위 에이전트에게 물어 추천합니다.</p></div></header>
-<main>
-  <form class="card" id="f">
-    <div class="row">
-      <div><label class="t" for="month">언제 가나요?</label>
-        <select id="month"></select></div>
-      <div><label class="t" for="region">가고 싶은 권역 (선택)</label>
-        <select id="region"><option value="">상관없어요</option><option>구좌</option><option>성산·우도</option><option>안덕</option><option>대정</option><option>한림</option><option>한라산</option></select></div>
-    </div>
-    <div style="margin-top:16px"><span class="t" style="display:block;font-weight:800;margin-bottom:8px">끌리는 감각 (여러 개 선택)</span>
-      <div class="chips" id="senses">
-        <label><input type="checkbox" value="향"><span>향</span></label>
-        <label><input type="checkbox" value="맛"><span>맛</span></label>
-        <label><input type="checkbox" value="소리"><span>소리</span></label>
-        <label><input type="checkbox" value="색"><span>색</span></label>
-      </div></div>
-    <div style="margin:16px 0"><label class="t" for="note">하고 싶은 말 (선택)</label>
-      <textarea id="note" maxlength="200" placeholder="예: 부모님과 천천히 걷고 싶어요"></textarea></div>
-    <button class="go" id="go" type="submit">AI 추천 받기</button>
-  </form>
+.card h3{margin:0 0 4px;font-size:18px}.card p{margin:0 0 14px;color:var(--mute);font-size:15px}
+.card .no{display:inline-block;width:26px;height:26px;border-radius:50%;background:var(--moss);color:#fff;text-align:center;font-weight:800;font-size:14px;line-height:26px;margin-right:6px}
+.shot{border-radius:12px;border:1px solid var(--line);overflow:hidden;background:#F4F6F3}
+.shot img{display:block;width:100%;height:auto}
+.shot.crop{position:relative;max-height:480px}.shot.crop::after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(rgba(244,246,243,0),#F4F6F3)}
+.more{margin:14px 0 0;text-align:center;font-size:13.5px;color:var(--mute)}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:26px}
+.feat div{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;font-size:15px}.feat b{display:block;margin-bottom:2px}
+.cta{text-align:center;background:#fff;border-top:1.5px solid var(--line)}
+footer{padding:20px 0 36px;color:var(--mute);font-size:13px;text-align:center}
+</style></head><body>
+<div class="hero"><div class="wrap">
+<small>제주결 · 제주의 결을 집으로</small>
+<h1>다음 제주, <em>어디</em>로 갈까요?</h1>
+<p>달과 끌리는 감각만 고르면, AI가 제주 각 권역의 농가·공방·카페 가운데 지금 어울리는 곳을 골라 이유와 함께 알려 드려요.</p>
+<a class="btn" href="/recommend">AI 추천 받아 보기</a>
+</div></div>
 
-  <section class="card" id="slot" aria-live="polite" aria-busy="false">
-    <h2>AI 추천</h2>
-    <div id="out"><p class="hint">위에서 고른 뒤 "AI 추천 받기"를 누르면 이 자리에 추천이 나타납니다.</p></div>
-  </section>
-  <p class="foot">테스트용 가상 데이터입니다. 실제 업체와 시기는 서비스 전에 확인이 필요합니다.</p>
-</main>
-<script>
-const $=id=>document.getElementById(id), out=$('out'), slot=$('slot'), go=$('go');
-const ms=$('month'); for(let m=1;m<=12;m++){const o=document.createElement('option');o.value=m;o.textContent=m+'월';ms.appendChild(o)}
-ms.value=new Date().getMonth()+1;
-const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const TONES={'구좌':['#3E5C46','#23272A'],'성산·우도':['#6C8794','#23272A'],'안덕':['#4F6F4D','#23272A'],'대정':['#3A3F42','#6C8794'],'한림':['#6C8794','#3E5C46'],'한라산':['#3E5C46','#6C8794']};
-let GID=0;
-function defaultArt(region){
-  const gid='g'+(++GID), t=TONES[region]||['#3E5C46','#23272A'];
-  return '<svg viewBox="0 0 160 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="'+gid+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+t[0]+'"/><stop offset="1" stop-color="'+t[1]+'"/></linearGradient></defs>'
-   +'<rect width="160" height="160" fill="url(#'+gid+')"/>'
-   +'<g fill="none" stroke="#F3F6F3" stroke-opacity=".22" stroke-width="1.5"><circle cx="80" cy="80" r="62"/><circle cx="80" cy="80" r="42"/><circle cx="80" cy="80" r="22"/></g>'
-   +'<g fill="#F3F6F3" fill-opacity=".14"><circle cx="24" cy="30" r="6"/><circle cx="46" cy="22" r="3"/><circle cx="136" cy="128" r="7"/><circle cx="116" cy="140" r="3"/></g>'
-   +'<circle cx="124" cy="36" r="9" fill="#E8782F"/></svg>';
-}
+<section><div class="wrap">
+<h2>새 기능 · AI 추천</h2>
+<p class="lead">세 단계면 끝나요. 아래는 실제로 실행한 화면입니다.</p>
+<div class="steps">
+<div class="card"><h3><span class="no">1</span>고르기</h3><p>언제 가는지, 어느 권역이 끌리는지, 향·맛·소리·색 가운데 마음 가는 감각을 골라요.</p>
+<div class="shot"><img src="/images/shot-input.png" alt="추천 입력 화면: 12월, 향과 맛 선택, 하고 싶은 말 입력" loading="lazy"></div></div>
+<div class="card"><h3><span class="no">2</span>추천 받기</h3><p>제주결 데이터 안에서만 골라, 이유를 제주 말씨로 써 드려요. 마음에 안 들면 다시 받을 수 있어요.</p>
+<div class="shot crop"><img src="/images/shot-result.png" alt="추천 결과 화면: 당근밭 농가, 양배추밭 농가, 당근 카페 세 곳" loading="lazy"></div>
+<p class="more">결과 전체는 직접 해 보면 볼 수 있어요.</p></div>
+<div class="card"><h3><span class="no">3</span>친구에게 보내기</h3><p>'결과 복사하기'를 누르면 친구에게 바로 보낼 수 있는 글로 복사돼요. 조건에 맞는 곳이 없으면 조건을 풀어 다시 찾아 줘요.</p>
+<div class="feat" style="grid-template-columns:1fr;margin-top:0"><div><b>다시 받기</b>같은 조건으로 새 추천</div><div><b>입력 바꾸기</b>조건을 고치러 돌아가기</div><div><b>결과 복사하기</b>친구에게 보낼 글로 복사</div></div></div>
+</div></div></section>
 
-/* ---- 로딩: 제주결의 결(바람·흙·햇빛)을 읽는 중 ---- */
-const SENSES=['향','맛','소리','색'];
-const LOAD_MSGS=['혼저옵서예. 제주 농가의 결을 읽고 있어요','흙냄새와 바닷바람, 햇빛의 색을 고르는 중이에요','오늘 하루에 맞는 결을 엮고 있어요'];
-let timer=null, tick=0, t0=0, last=null, lastText='';
-function loadingHtml(){
-  return '<div class="ld" role="status"><div class="scene"><svg viewBox="0 0 320 130" aria-hidden="true">'
-   +'<circle class="sun" cx="248" cy="38" r="13" fill="#E8782F"/>'
-   +'<path class="w" d="M-10 62 C 40 40, 90 84, 150 62 S 260 40, 330 62"/>'
-   +'<path class="w w2" d="M-10 86 C 50 66, 100 106, 160 86 S 270 66, 330 86"/>'
-   +'<path class="w w3" d="M-10 110 C 60 92, 110 126, 170 110 S 280 92, 330 110"/>'
-   +'<g fill="#F3F6F3" fill-opacity=".1"><circle cx="30" cy="24" r="5"/><circle cx="62" cy="16" r="3"/><circle cx="292" cy="104" r="6"/></g></svg></div>'
-   +'<b id="ls">'+LOAD_MSGS[0]+'</b>'
-   +'<div class="sx" aria-hidden="true">'+SENSES.map((s,i)=>'<i id="sx'+i+'"'+(i==0?' class="on"':'')+'>'+s+'</i>').join('')+'</div>'
-   +'<span class="sub" id="lt">AI가 답을 쓰는 중 · 0초</span></div>';
-}
-function showLoading(){
-  slot.setAttribute('aria-busy','true'); t0=Date.now(); tick=0;
-  out.innerHTML=loadingHtml();
-  timer=setInterval(()=>{ tick++;
-    const s=Math.round((Date.now()-t0)/1000), a=$('ls'), b=$('lt');
-    if(a) a.textContent=LOAD_MSGS[Math.min(Math.floor(tick/5),LOAD_MSGS.length-1)];
-    if(b) b.textContent='AI가 답을 쓰는 중 · '+s+'초';
-    SENSES.forEach((_,i)=>{const e=$('sx'+i); if(e) e.classList.toggle('on',i===tick%4)});
-  },1000);
-}
-function stopLoading(){clearInterval(timer);slot.setAttribute('aria-busy','false')}
-
-/* ---- 결과 ---- */
-function actsHtml(opts){
-  return '<div class="acts">'
-   +'<button type="button" data-act="retry">다시 받기</button>'
-   +'<button type="button" data-act="edit">입력 바꾸기</button>'
-   +(opts&&opts.relax?'<button type="button" data-act="relax">조건 풀고 다시 받기</button>':'')
-   +(opts&&opts.copy?'<button type="button" class="pri" data-act="copy">결과 복사하기</button>':'')
-   +'</div><div class="cpmsg" id="cpmsg" role="status"></div>';
-}
-function shareText(j,req){
-  const L=['[제주결] '+req.month+'월 제주, 여기 어때? 같이 가자!',''];
-  if(j.message) L.push(j.message,'');
-  j.picks.forEach((p,i)=>{
-    L.push((i+1)+'. '+p.name+' ['+p.region+' · '+p.type+']');
-    L.push('   '+p.reason);
-    L.push('   '+p.product+' · '+p.activity+' · 약 '+p.minutes+'분');
-    if(p.verify) L.push('   ※ '+p.verify);
-    L.push('');
-  });
-  L.push('제주결 AI 추천 테스트에서 받은 결과예요. 예시 데이터라 영업 여부와 시기는 가기 전에 확인해 줘.');
-  return L.join('\n');
-}
-function renderResult(j,req){
-  if(!j.picks.length){ renderEmpty(j.message); return; }
-  lastText=shareText(j,req||last||{month:ms.value});
-  let h='<p class="msg">'+esc(j.message)+'</p>';
-  j.picks.forEach(p=>{
-    const pic=p.image
-      ? '<div class="ph"><img src="'+esc(p.image)+'" alt="'+esc(p.name)+'" loading="lazy">'+(p.ai_image?'<span class="ai">AI로 만든 이미지</span>':'')+'</div>'
-      : '<div class="ph">'+defaultArt(p.region)+'</div>';
-    h+='<div class="pick">'+pic+'<div class="pb"><span class="tag">'+esc(p.region)+'</span><span class="tag">'+esc(p.type)+'</span><h3>'+esc(p.name)+'</h3><p>'+esc(p.reason)+'</p><p class="meta">'+esc(p.product)+' · '+esc(p.activity)+' · 약 '+esc(p.minutes)+'분</p>'+(p.verify?'<p class="warn">'+esc(p.verify)+'</p>':'')+'</div></div>';
-  });
-  out.innerHTML=h+actsHtml({copy:true});
-}
-function renderEmpty(msg){
-  const hasRelax=last&&(last.region||(last.senses&&last.senses.length));
-  out.innerHTML='<div class="empty"><div class="art">'+defaultArt('대정')+'</div>'
-   +'<h3>이 조건에 맞는 결을 찾지 못했어요</h3>'
-   +'<p>'+esc(msg||'지금 가진 데이터 안에서는 이 달, 이 조건에 맞는 곳이 없어요.')+'</p>'
-   +'<ul><li>다른 달로 바꿔 보세요</li><li>권역을 "상관없어요"로 두면 더 넓게 찾아요</li><li>끌리는 감각을 한두 개로 줄여 보세요</li></ul></div>'
-   +actsHtml({relax:!!hasRelax});
-}
-function renderError(code){
-  const m={agent_timeout:'AI가 너무 오래 걸렸어요.',agent_failed:'AI를 불러오지 못했어요. 서버 창의 오류 메시지를 확인해 주세요.',bad_agent_output:'AI 답을 읽지 못했어요.',agent_offline:'하위 에이전트가 아직 연결되지 않았어요. 잠시 뒤에 다시 해 주세요.'}[code];
-  out.innerHTML='<p class="err">'+esc(m||('오류가 났어요: '+code))+'</p>'+actsHtml({});
-}
-
-function readForm(){
-  return {month:+ms.value,region:$('region').value,note:$('note').value.trim(),
-    senses:[...document.querySelectorAll('#senses input:checked')].map(x=>x.value)};
-}
-async function run(body){
-  last=body; go.disabled=true; go.textContent='추천을 만드는 중…'; showLoading();
-  try{
-    const r=await fetch('/api/recommend',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
-    const j=await r.json().catch(()=>({}));
-    if(!r.ok) throw new Error(j.error||('HTTP '+r.status));
-    stopLoading(); window.__last={req:body,res:j}; renderResult(j,body);
-  }catch(err){ stopLoading(); renderError(err.message); }
-  finally{ go.disabled=false; go.textContent='AI 추천 받기'; }
-}
-$('f').addEventListener('submit',e=>{e.preventDefault(); run(readForm())});
-
-async function copyText(t){
-  try{ await navigator.clipboard.writeText(t); return true; }catch(e){}
-  try{ const ta=document.createElement('textarea'); ta.value=t; ta.setAttribute('readonly',''); ta.style.cssText='position:fixed;opacity:0;left:-9999px';
-       document.body.appendChild(ta); ta.select(); const ok=document.execCommand('copy'); ta.remove(); return ok; }catch(e){ return false; }
-}
-out.addEventListener('click',async e=>{
-  const b=e.target.closest('button[data-act]'); if(!b) return;
-  const act=b.dataset.act;
-  if(act==='retry'){ run(last||readForm()); }
-  else if(act==='edit'){ $('f').scrollIntoView({behavior:'smooth',block:'start'}); setTimeout(()=>ms.focus({preventScroll:true}),350); }
-  else if(act==='relax'){ $('region').value=''; document.querySelectorAll('#senses input').forEach(x=>x.checked=false); run(readForm()); }
-  else if(act==='copy'){
-    const m=$('cpmsg'), ok=await copyText(lastText);
-    if(ok){ m.textContent='복사했어요. 친구에게 붙여 넣어 보내 보세요.'; }
-    else { m.textContent='자동 복사가 안 돼요. 아래 글을 직접 선택해 복사해 주세요.'; const ta=document.createElement('textarea'); ta.className='cpbox'; ta.readOnly=true; ta.value=lastText; m.after(ta); ta.focus(); ta.select(); }
-  }
-});
-(function(){
-  const m=/^#(shot-input|shot-result)$/.exec(location.hash); if(!m) return;
-  document.body.classList.add(m[1]);
-  fetch('/sample-result.json').then(r=>r.json()).then(s=>{
-    const q=s.req; ms.value=q.month; $('region').value=q.region||''; $('note').value=q.note||'';
-    document.querySelectorAll('#senses input').forEach(x=>x.checked=(q.senses||[]).includes(x.value));
-    if(m[1]==='shot-result'){ last=q; renderResult(s.res,q); }
-  });
-})();
-</script>
-</body>
-</html>
+<section class="cta"><div class="wrap"><h2>지금 해 보세요</h2><p class="lead">내 컴퓨터의 테스트 서버에서 바로 실행돼요.</p><a class="btn" href="/recommend">AI 추천 받아 보기</a></div></section>
+<footer><div class="wrap">테스트용 가상 데이터입니다. 실제 업체와 시기는 서비스 전에 확인이 필요합니다.</div></footer>
+</body></html>

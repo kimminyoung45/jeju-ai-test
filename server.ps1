@@ -103,7 +103,7 @@ while ($listener.IsListening) {
       Send $ctx 200 ([IO.File]::ReadAllBytes($landing)) 'text/html; charset=utf-8'
     }
     elseif ($method -eq 'GET' -and $path -eq '/recommend') {
-      Send $ctx 200 ([IO.File]::ReadAllBytes((Join-Path $root 'public\index.html'))) 'text/html; charset=utf-8'
+      Send $ctx 200 ([IO.File]::ReadAllBytes((Join-Path $root 'public\recommend.html'))) 'text/html; charset=utf-8'
     }
     elseif ($method -eq 'GET' -and $path -eq '/sample-result.json') {
       $sp = Join-Path $root 'data\sample-result.json'
@@ -111,7 +111,7 @@ while ($listener.IsListening) {
       else { Send $ctx 404 ($utf8.GetBytes('not found')) 'text/plain; charset=utf-8' }
     }
     elseif ($method -eq 'GET' -and $path -match '^/images/[a-z0-9-]+\.(jpg|png)$') {
-      $imgPath = Join-Path $root ($path.TrimStart('/').Replace('/', '\'))
+      $imgPath = Join-Path $root ('public\' + $path.TrimStart('/').Replace('/', '\'))
       if (Test-Path $imgPath -PathType Leaf) {
         $ctype = 'image/jpeg'; if ($path.EndsWith('.png')) { $ctype = 'image/png' }
         Send $ctx 200 ([IO.File]::ReadAllBytes($imgPath)) $ctype
