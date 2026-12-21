@@ -203,6 +203,12 @@ function renderEmpty(msg){
    +'<ul><li>다른 달로 바꿔 보세요</li><li>권역을 "상관없어요"로 두면 더 넓게 찾아요</li><li>끌리는 감각을 한두 개로 줄여 보세요</li></ul></div>'
    +actsHtml({relax:!!hasRelax});
 }
+function renderOffline(){
+  out.innerHTML='<div class="empty"><div class="art">'+defaultArt('한라산')+'</div>'
+   +'<h3>이 주소에서는 AI 추천을 쓸 수 없어요</h3>'
+   +'<p>AI 추천은 제 컴퓨터의 테스트 서버에서만 돌아가요. 대신 미리 받아 둔 예시 결과를 볼 수 있어요.</p></div>'
+   +'<div class="acts"><button type="button" class="pri" data-act="sample">예시 결과 보기</button></div>';
+}
 function renderError(code){
   const m={agent_timeout:'AI가 너무 오래 걸렸어요.',agent_failed:'AI를 불러오지 못했어요. 서버 창의 오류 메시지를 확인해 주세요.',bad_agent_output:'AI 답을 읽지 못했어요.',agent_offline:'하위 에이전트가 아직 연결되지 않았어요. 잠시 뒤에 다시 해 주세요.'}[code];
   out.innerHTML='<p class="err">'+esc(m||('오류가 났어요: '+code))+'</p>'+actsHtml({});
@@ -217,6 +223,7 @@ async function run(body){
   try{
     const r=await fetch('/api/recommend',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
     const j=await r.json().catch(()=>({}));
+    if(r.status===404||r.status===405){ stopLoading(); renderOffline(); return; }
     if(!r.ok) throw new Error(j.error||('HTTP '+r.status));
     stopLoading(); window.__last={req:body,res:j}; renderResult(j,body);
   }catch(err){ stopLoading(); renderError(err.message); }
@@ -233,6 +240,12 @@ out.addEventListener('click',async e=>{
   const b=e.target.closest('button[data-act]'); if(!b) return;
   const act=b.dataset.act;
   if(act==='retry'){ run(last||readForm()); }
+  else if(act==='sample'){
+    try{
+      const s=await (await fetch('/sample-result.json')).json(); last=s.req; renderResult(s.res,s.req);
+      const n=document.createElement('p'); n.className='hint'; n.textContent='미리 받아 둔 예시 결과예요. 입력과 상관없이 같은 결과가 나와요.'; out.prepend(n);
+    }catch(e){ out.innerHTML='<p class="err">예시 결과를 불러오지 못했어요.</p>'; }
+  }
   else if(act==='edit'){ $('f').scrollIntoView({behavior:'smooth',block:'start'}); setTimeout(()=>ms.focus({preventScroll:true}),350); }
   else if(act==='relax'){ $('region').value=''; document.querySelectorAll('#senses input').forEach(x=>x.checked=false); run(readForm()); }
   else if(act==='copy'){
